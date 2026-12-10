@@ -51,7 +51,7 @@ More in [Example prompts](#example-prompts).
 
 | Client | How to connect | Notes |
 |---|---|---|
-| Claude (web, desktop) | Settings → Connectors → Add custom connector | Free plan works. Wallet tools ask you to sign in on first use. |
+| Claude (web, desktop) | [Add Warden to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Warden&connectorUrl=https%3A%2F%2Ftokens.wardenprotocol.org%2Fmcp), or add it by hand ([steps](#claude-app)) | Free plan works. Wallet tools ask you to sign in on first use. |
 | ChatGPT (web) | chatgpt.com/plugins → Add → Custom MCP server | Sign in to ChatGPT first. OAuth sign-in to Warden while connecting. |
 | ChatGPT desktop (Work / Codex) | Paste the install message | Then Customize → Plugins → Warden → Install plugin. |
 | Dots | Uses your ChatGPT plugins | Set up ChatGPT first. |
@@ -78,12 +78,18 @@ Click a client to jump to it, then expand its steps.
 <details>
 <summary><b>Claude (claude.ai or desktop app)</b></summary>
 
-Claude can't install Warden from a chat message, so add it in settings. Works on the Free plan.
-1. Open [Settings → Connectors](https://claude.ai/settings/connectors), click **+ Add** and choose **Add custom connector**.
-2. Name it Warden, paste `https://tokens.wardenprotocol.org/mcp` as the MCP server URL and click **Continue**.
-3. Warden's tools appear set to **Needs approval**, so Claude asks before each use. Choose **Allow once** or **Always allow**.
+Claude can't install Warden from a chat message, so add it as a connector. Works on the Free plan.
+1. **[Add Warden to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Warden&connectorUrl=https%3A%2F%2Ftokens.wardenprotocol.org%2Fmcp)**: Claude opens with Warden and its address filled in. Press **Continue** until **Add**, then **Connect**.
+2. Sign in on the Warden page and press **Allow**.
+3. In a chat, open the **+** menu, then **Connectors**, and switch Warden on.
+4. Warden's tools appear set to **Needs approval**, so Claude asks before each use. Choose **Allow once** or **Always allow**.
    In the desktop app, the connector may say "This connector has no tools available" until you sign in. Market questions still work.
-4. The first time you use a wallet tool, Claude opens a sign-in in your browser. Sign in to Claude, then to Warden, and press **Allow Claude**.
+
+If you choose to sign in later, the first time you use a wallet tool Claude opens a sign-in in your browser. Sign in to Claude, then to Warden, and press **Allow Claude**.
+
+**By hand, if the link doesn't work:**
+1. Open **Customize → Connectors**, click **+ Add** and choose **Add custom connector**.
+2. Name it Warden, paste `https://tokens.wardenprotocol.org/mcp` as the MCP server URL and click **Continue**. Then follow the steps above from **Add**.
 
 </details>
 
