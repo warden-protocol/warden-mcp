@@ -60,7 +60,7 @@ More in [Example prompts](#example-prompts).
 | Claude Code | Paste the install message | Use `/mcp` if tools don't show. |
 | Codex | Paste the install message | Start a new session to load tools. |
 | Hermes | Paste the install message | Run `/reload-mcp` or start a new session. |
-| OpenClaw | Paste the install message | Market tools work right away. |
+| OpenClaw | Install the Warden plugin from ClawHub, or paste the install message | Plugin: `openclaw plugins install clawhub:@warden-protocol/warden`. Market tools work right away. [Steps](#openclaw) |
 | Cursor | Cursor Marketplace: install the Warden MCP plugin from Customize. Or add a remote MCP server in settings | Streamable HTTP at `https://tokens.wardenprotocol.org/mcp`. Plugin files: `.cursor-plugin/plugin.json` and `mcp.json`. |
 | VS Code | Add as a remote MCP server in settings | Streamable HTTP at `https://tokens.wardenprotocol.org/mcp`. |
 
@@ -178,7 +178,15 @@ If Grok shows no Warden tools, remove the connector, add it again, and make sure
 <details>
 <summary><b>OpenClaw</b></summary>
 
-Paste the install message from Quick start. Market tools work as soon as it finishes.
+Install Warden from ClawHub. Both listings need the OpenClaw desktop app. Market tools need no key.
+
+- **Plugin:** adds the Warden skill and connects OpenClaw to the Warden MCP server, with an OAuth sign-in or an agent key.
+  ```
+  openclaw plugins install clawhub:@warden-protocol/warden
+  ```
+  Start a new session, then ask: "Use Warden: what's trending on Base right now?" Listing: [clawhub.ai/warden-protocol/plugins/warden](https://clawhub.ai/warden-protocol/plugins/warden).
+- **Skill only:** press **Install in OpenClaw** on the [Warden skill page](https://clawhub.ai/warden-protocol/skills/warden).
+- **Without ClawHub:** paste the install message from Quick start.
 
 </details>
 
