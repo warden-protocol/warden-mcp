@@ -10,7 +10,7 @@ Uses the four scope names the server already publishes in `/.well-known/oauth-pr
 | session_request_status | credential | `read` |
 | request_session | credential | `trade` (asks the person to open a session) |
 | prepare_swap | credential + "Prepare swaps" | `swap` (builds a swap the person signs) |
-| execute_swap | credential + open session | `trade` (signs and sends within session limits) |
+| execute_swap | credential + open session | `trade` (signs and sends; daily budget and per-trade cap checked) |
 | token launch (app only, not an MCP tool) | credential | `launch` |
 
 Rules:

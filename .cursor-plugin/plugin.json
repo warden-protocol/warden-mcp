@@ -1,6 +1,6 @@
 {
   "name": "warden-mcp",
-  "description": "Warden MCP lets AI agents find tokens, quote swaps and trade onchain on Base, BNB Chain, Robinhood Chain, Arc and Solana, within limits you set.",
+  "description": "Warden MCP lets AI agents find tokens, quote swaps and trade onchain on Base, BNB Chain, Robinhood Chain, Arc and Solana.",
   "version": "1.0.0",
   "author": {
     "name": "Warden Protocol",

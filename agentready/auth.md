@@ -16,7 +16,7 @@ Market tools need no credential. Wallet tools act for the wallet whose owner con
 ## Create a key
 1. The wallet owner signs in at https://tokens.wardenprotocol.org.
 2. Portfolio, Agent access, Connect your agent.
-3. Choose the permissions and limits, copy the setup message or the `wk_` key.
+3. Choose the permissions, the daily budget and the per-trade cap, copy the setup message or the `wk_` key.
 4. The agent keeps the key in the environment variable `WARDEN_TOKEN` and sends `Authorization: Bearer $WARDEN_TOKEN`.
 5. The owner can revoke keys in Agent access at any time.
 
