@@ -301,6 +301,8 @@ No. Signing happens inside Privy's secure enclave after server checks, and swaps
 - Discord: [discord.gg/wardenprotocol](https://discord.gg/wardenprotocol)
 - Telegram: [t.me/warden_news](https://t.me/warden_news)
 
+[![MCP Badge](https://lobehub.com/badge/mcp/warden-protocol-warden-mcp)](https://lobehub.com/mcp/warden-protocol-warden-mcp)
+
 ⭐ **Star this repo to follow updates.**
 
 ---
