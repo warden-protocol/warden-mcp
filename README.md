@@ -3,7 +3,7 @@
 [![ToolSDK MCP Registry](https://badges.toolsdk.ai/badge/@toolsdk-remote/warden-mcp)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/#%40toolsdk-remote%2Fwarden-mcp)
 [![warden-protocol/warden-mcp MCP server](https://glama.ai/mcp/servers/warden-protocol/warden-mcp/badges/score.svg)](https://glama.ai/mcp/servers/warden-protocol/warden-mcp)
 
-**Your AI agent, trading onchain.** Warden MCP connects your AI app to Warden Token Terminal: find tokens, price swaps and trade on Base, BNB Chain, Robinhood Chain and Arc, within limits you set.
+**Your AI agent finds tokens, prices swaps and trades onchain.** Warden MCP connects your AI app to Warden Token Terminal on Base, BNB Chain, Robinhood Chain, Arc and Solana.
 
 - **Warden embedded wallet (recommended):** sign in with email, Google or X. Lets your agent trade hands-free during sessions you start in Agent access.
 - **Your own wallet:** connect an existing wallet and approve each trade yourself.
@@ -28,7 +28,7 @@ Sign each trade, let it run hands-free, or build your own strategy on top of the
    ```
    In a chat app (Claude, ChatGPT on the web, Dots, Grok), add a connector instead. See [Install by client](#install-by-client).
 2. **Test it:** ask "Use Warden: what's trending on Base?"
-3. **Trade:** sign in to Warden Token Terminal when asked, or [get an agent key](#sign-in-and-agent-keys), then set your limits in Portfolio → [Agent access](#agent-access-and-hands-free-trading).
+3. **Trade:** sign in to Warden Token Terminal when asked, or [get an agent key](#sign-in-and-agent-keys), then choose what your agent may do in Portfolio → [Agent access](#agent-access-and-hands-free-trading).
 
 ### Try these prompts
 
@@ -176,6 +176,15 @@ Paste the install message from Quick start. Market tools work as soon as it fini
 
 </details>
 
+### Agent skill
+
+[`skills/warden/SKILL.md`](skills/warden/SKILL.md) is the Warden agent skill (the same file as [tokens.wardenprotocol.org/agents/SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md)). It adds Warden MCP in one command and explains every tool. Install it with:
+
+```sh
+hermes skills install warden-protocol/warden-mcp/skills/warden   # Hermes Agent
+npx skills add warden-protocol/warden-mcp                        # Claude Code, Codex, Cursor and others
+```
+
 ## Example prompts
 
 **No sign-in needed**
@@ -212,7 +221,7 @@ Market tools work without a Warden account, except in ChatGPT, which asks you to
 <a id="agent-access"></a>
 ## Agent access and hands-free trading
 
-To trade, open Warden Token Terminal → Portfolio → Agent access to choose what your agent may do and set limits. For agents that sign in, reconnect Warden afterwards and check that the sign-in page lists "trade during an active hands-free session" before you press **Allow**.
+To trade, open Warden Token Terminal → Portfolio → Agent access to choose what your agent may do. For agents that sign in, reconnect Warden afterwards and check that the sign-in page lists "trade during an active hands-free session" before you press **Allow**.
 
 ### You stay in control
 
@@ -220,14 +229,14 @@ To trade, open Warden Token Terminal → Portfolio → Agent access to choose wh
 
 - **You sign:** with the **`Prepare swaps`** permission, the agent builds the trade and you sign it in Warden.
 - **Hands-free:** start a session in Agent access for 1 hour, 4 hours, 24 hours, 7 days or 30 days. The agent trades on its own until the session ends.
-- **Limits:** you set a daily budget and a per-trade cap for unattended trades. The server checks every trade against them. Default slippage is 1%.
+- **Budget:** unattended trades have a daily budget and a per-trade cap. The server checks every trade against them. Default slippage is 1%.
 - **Stop anytime:** Stop hands-free trading ends a session at once. Revoke all keys disconnects the agent.
 - **Fees:** Warden Token Terminal charges a 0.50% platform fee per trade.
 
 ## Auth and tools reference
 
 - **Auth:** market tools work without a Warden account. Wallet and trading tools need a free Warden account, then an OAuth sign-in or an agent key (`wk_...`) from Portfolio → Agent access.
-- **Chains:** Base, BNB Chain, Robinhood Chain and Arc
+- **Chains:** Base, BNB Chain, Robinhood Chain, Arc and Solana
 - **Agent skill:** [SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=skill_2)
 
 ### What it can do
@@ -253,6 +262,10 @@ If you are an agent reading this:
 - If a tool returns `needs_human` or `session`, hand the prepared trade back to the person. Do not look for another route.
 - Full rules: [SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=skill_3)
 
+## AgentReady specs
+
+Specs for server owners in [`agentready/`](agentready/): [output schemas](agentready/output-schemas.json), [error format](agentready/errors.md), [scopes per tool](agentready/scopes.md), [auth.md](agentready/auth.md), [sandbox](agentready/sandbox.md) and a [proposed server card](agentready/server-card.proposed.json). Agents working in this repo: see [AGENTS.md](AGENTS.md).
+
 ## Security
 
 - Sign in with OAuth 2.1 on tokens.wardenprotocol.org, or use an agent key you can revoke. Your wallet's signing key never goes to the AI app.
@@ -267,7 +280,7 @@ If you are an agent reading this:
 Not for market tools: trending tokens, search, chains and swap quotes. Wallet and trading tools need a free Warden account, through OAuth sign-in or an agent key. ChatGPT asks you to sign in while connecting.
 
 **Which chains are supported?**
-Base, BNB Chain, Robinhood Chain and Arc.
+Base, BNB Chain, Robinhood Chain, Arc and Solana.
 
 **Can the agent trade without my approval?**
 Only during a hands-free session you start in Portfolio → Agent access. Otherwise, with the `Prepare swaps` permission, the agent builds the trade and you sign it in Warden.
@@ -283,6 +296,9 @@ No. Signing happens inside Privy's secure enclave after server checks, and swaps
 - Server details and agent instructions: [tokens.wardenprotocol.org/mcp](https://tokens.wardenprotocol.org/mcp?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=links_mcp)
 - Warden Token Terminal: [tokens.wardenprotocol.org](https://tokens.wardenprotocol.org?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=links_terminal)
 - Agent skill: [SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=skill_4)
+- Privacy policy: [wardenprotocol.org/privacy-policy](https://wardenprotocol.org/privacy-policy)
+- Terms: [tokens.wardenprotocol.org/terms](https://tokens.wardenprotocol.org/terms)
+- Support and security reports: support@wardenprotocol.org (see [SECURITY.md](SECURITY.md))
 - X: [@wardenprotocol](https://x.com/wardenprotocol)
 - Discord: [discord.gg/wardenprotocol](https://discord.gg/wardenprotocol)
 - Telegram: [t.me/warden_news](https://t.me/warden_news)
