@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "warden-mcp",
+  "version": "1.0.0",
+  "description": "Connects the agent to Warden's official MCP server: token search, trending lists, price charts and swap quotes with no sign-in, plus swaps from the owner's wallet once the owner connects it.",
+  "author": {
+    "name": "Warden Protocol",
+    "email": "tech@wardenprotocol.org",
+    "url": "https://wardenprotocol.org"
+  },
+  "homepage": "https://wardenprotocol.org/mcp",
+  "repository": "https://github.com/warden-protocol/warden-mcp",
+  "license": "MIT",
+  "keywords": [
+    "onchain",
+    "tokens",
+    "prices",
+    "swaps",
+    "mcp",
+    "base",
+    "bnb-chain",
+    "solana",
+    "robinhood-chain",
+    "arc"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "warden": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

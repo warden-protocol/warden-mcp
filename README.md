@@ -51,7 +51,7 @@ More in [Example prompts](#example-prompts).
 
 | Client | How to connect | Notes |
 |---|---|---|
-| Claude (web, desktop) | Settings → Connectors → Add custom connector | Free plan works. Wallet tools ask you to sign in on first use. |
+| Claude (web, desktop) | [Add Warden to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Warden&connectorUrl=https%3A%2F%2Ftokens.wardenprotocol.org%2Fmcp), or add it by hand ([steps](#claude-app)) | Free plan works. Wallet tools ask you to sign in on first use. |
 | ChatGPT (web) | chatgpt.com/plugins → Add → Custom MCP server | Sign in to ChatGPT first. OAuth sign-in to Warden while connecting. |
 | ChatGPT desktop (Work / Codex) | Paste the install message | Then Customize → Plugins → Warden → Install plugin. |
 | Dots | Uses your ChatGPT plugins | Set up ChatGPT first. |
@@ -60,7 +60,7 @@ More in [Example prompts](#example-prompts).
 | Claude Code | Paste the install message | Use `/mcp` if tools don't show. |
 | Codex | Paste the install message | Start a new session to load tools. |
 | Hermes | Paste the install message | Run `/reload-mcp` or start a new session. |
-| OpenClaw | Paste the install message | Market tools work right away. |
+| OpenClaw | Install the Warden plugin from ClawHub, or paste the install message | Plugin: `openclaw plugins install clawhub:@warden-protocol/warden`. Market tools work right away. [Steps](#openclaw) |
 | Cursor | Cursor Marketplace: install the Warden MCP plugin from Customize. Or add a remote MCP server in settings | Streamable HTTP at `https://tokens.wardenprotocol.org/mcp`. Plugin files: `.cursor-plugin/plugin.json` and `mcp.json`. |
 | VS Code | Add as a remote MCP server in settings | Streamable HTTP at `https://tokens.wardenprotocol.org/mcp`. |
 
@@ -78,12 +78,18 @@ Click a client to jump to it, then expand its steps.
 <details>
 <summary><b>Claude (claude.ai or desktop app)</b></summary>
 
-Claude can't install Warden from a chat message, so add it in settings. Works on the Free plan.
-1. Open [Settings → Connectors](https://claude.ai/settings/connectors), click **+ Add** and choose **Add custom connector**.
-2. Name it Warden, paste `https://tokens.wardenprotocol.org/mcp` as the MCP server URL and click **Continue**.
-3. Warden's tools appear set to **Needs approval**, so Claude asks before each use. Choose **Allow once** or **Always allow**.
+Claude can't install Warden from a chat message, so add it as a connector. Works on the Free plan.
+1. **[Add Warden to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Warden&connectorUrl=https%3A%2F%2Ftokens.wardenprotocol.org%2Fmcp)**: Claude opens with Warden and its address filled in. Press **Continue** until **Add**, then **Connect**.
+2. Sign in on the Warden page and press **Allow**.
+3. In a chat, open the **+** menu, then **Connectors**, and switch Warden on.
+4. Warden's tools appear set to **Needs approval**, so Claude asks before each use. Choose **Allow once** or **Always allow**.
    In the desktop app, the connector may say "This connector has no tools available" until you sign in. Market questions still work.
-4. The first time you use a wallet tool, Claude opens a sign-in in your browser. Sign in to Claude, then to Warden, and press **Allow Claude**.
+
+If you choose to sign in later, the first time you use a wallet tool Claude opens a sign-in in your browser. Sign in to Claude, then to Warden, and press **Allow Claude**.
+
+**By hand, if the link doesn't work:**
+1. Open **Customize → Connectors**, click **+ Add** and choose **Add custom connector**.
+2. Name it Warden, paste `https://tokens.wardenprotocol.org/mcp` as the MCP server URL and click **Continue**. Then follow the steps above from **Add**.
 
 </details>
 
@@ -172,7 +178,15 @@ If Grok shows no Warden tools, remove the connector, add it again, and make sure
 <details>
 <summary><b>OpenClaw</b></summary>
 
-Paste the install message from Quick start. Market tools work as soon as it finishes.
+Install Warden from ClawHub. Both listings need the OpenClaw desktop app. Market tools need no key.
+
+- **Plugin:** adds the Warden skill and connects OpenClaw to the Warden MCP server, with an OAuth sign-in or an agent key.
+  ```
+  openclaw plugins install clawhub:@warden-protocol/warden
+  ```
+  Start a new session, then ask: "Use Warden: what's trending on Base right now?" Listing: [clawhub.ai/warden-protocol/plugins/warden](https://clawhub.ai/warden-protocol/plugins/warden).
+- **Skill only:** press **Install in OpenClaw** on the [Warden skill page](https://clawhub.ai/warden-protocol/skills/warden).
+- **Without ClawHub:** paste the install message from Quick start.
 
 </details>
 
@@ -302,6 +316,8 @@ No. Signing happens inside Privy's secure enclave after server checks, and swaps
 - X: [@wardenprotocol](https://x.com/wardenprotocol)
 - Discord: [discord.gg/wardenprotocol](https://discord.gg/wardenprotocol)
 - Telegram: [t.me/warden_news](https://t.me/warden_news)
+
+[![MCP Badge](https://lobehub.com/badge/mcp/warden-protocol-warden-mcp)](https://lobehub.com/mcp/warden-protocol-warden-mcp)
 
 ⭐ **Star this repo to follow updates.**
 
