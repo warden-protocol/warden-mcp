@@ -20,8 +20,8 @@ SRC = HERE / "plugin"
 DIST = HERE / "dist"
 ZIP_NAME = "warden-token-terminal-chatgpt-plugin.zip"
 
-PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
+MCP_SCHEMA = "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json"
 FORBIDDEN_KEYS = {"apps", "hooks", "test_credentials", "reviewer_instructions", "clientSecret"}
 EXPECTED_TOOLS = {"list_chains", "search_tokens", "trending_tokens", "price_history", "quote_swap", "swap_status"}
 

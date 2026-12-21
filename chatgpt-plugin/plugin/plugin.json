@@ -1,5 +1,5 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "warden-token-terminal",
   "version": "1.0.0",
   "description": "Read-only market data from Warden Token Terminal: token search, trending lists, price history and swap quotes on Base, BNB Chain, Robinhood Chain, Arc and Solana.",
