@@ -185,7 +185,7 @@ For wallet tools, a Warden page asks to connect Cursor, because Grok Bot signs i
 <details>
 <summary><b>OpenClaw</b></summary>
 
-Install Warden from ClawHub. Both listings need the OpenClaw desktop app. Market tools need no key.
+Install Warden from ClawHub. The Install in OpenClaw button needs the OpenClaw desktop app. The command below does not. Market tools need no key.
 
 - **Plugin:** adds the Warden skill and connects OpenClaw to the Warden MCP server, with an OAuth sign-in or an agent key.
   ```
