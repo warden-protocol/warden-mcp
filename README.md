@@ -1,5 +1,7 @@
 # Warden MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-warden-protocol-warden-mcp-0705c8de/badge.svg)](https://www.tensorblock.co/mcp/servers/github-warden-protocol-warden-mcp-0705c8de)
+
 [![ToolSDK MCP Registry](https://badges.toolsdk.ai/badge/@toolsdk-remote/warden-mcp)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/#%40toolsdk-remote%2Fwarden-mcp)
 [![warden-protocol/warden-mcp MCP server](https://glama.ai/mcp/servers/warden-protocol/warden-mcp/badges/score.svg)](https://glama.ai/mcp/servers/warden-protocol/warden-mcp)
 
