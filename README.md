@@ -56,7 +56,7 @@ More in [Example prompts](#example-prompts).
 | ChatGPT desktop (Work / Codex) | Paste the install message | Then Customize → Plugins → Warden → Install plugin. |
 | Dots | Uses your ChatGPT plugins | Set up ChatGPT first. |
 | Grok (grok.com) | Connectors → New Connector → Custom | Leave auth on OAuth, no key or header. |
-| Grok Bot | Paste the install message | Signs in through Cursor. |
+| Grok Bot | [Add Warden to Grok Bot](https://cursor.com/grok-bot/link/v1/prompt?text=Install%20https%3A%2F%2Ftokens.wardenprotocol.org%2Fmcp%20as%20an%20MCP%20server), or paste the install line in a chat ([steps](#grok-bot)) | Market tools work without a Warden sign-in. |
 | Claude Code | Paste the install message | Use `/mcp` if tools don't show. |
 | Codex | Paste the install message | Start a new session to load tools. |
 | Hermes | Paste the install message | Run `/reload-mcp` or start a new session. |
@@ -141,8 +141,15 @@ If Grok shows no Warden tools, remove the connector, add it again, and make sure
 <details>
 <summary><b>Grok Bot</b></summary>
 
-1. Paste the install message from Quick start into a new chat.
-2. A Warden page opens asking to connect Cursor. This is expected, because Grok Bot signs in through Cursor. Sign in and press Allow.
+1. **[Add Warden to Grok Bot](https://cursor.com/grok-bot/link/v1/prompt?text=Install%20https%3A%2F%2Ftokens.wardenprotocol.org%2Fmcp%20as%20an%20MCP%20server)**: Grok Bot opens with the message filled in. Press Send. You need the app, signed in, with a primary Bot set.
+
+   Or paste this into a new chat:
+   ```
+   Install https://tokens.wardenprotocol.org/mcp as an MCP server
+   ```
+2. In your next message, ask "What's trending on Base right now?" Market tools work without a Warden sign-in.
+
+For wallet tools, a Warden page asks to connect Cursor, because Grok Bot signs in through Cursor. Sign in and press Allow. We tested the install line on 14 December 2026, but not this wallet step.
 
 </details>
 
@@ -178,7 +185,7 @@ If Grok shows no Warden tools, remove the connector, add it again, and make sure
 <details>
 <summary><b>OpenClaw</b></summary>
 
-Install Warden from ClawHub. Both listings need the OpenClaw desktop app. Market tools need no key.
+Install Warden from ClawHub. The Install in OpenClaw button needs the OpenClaw desktop app. The command below does not. Market tools need no key.
 
 - **Plugin:** adds the Warden skill and connects OpenClaw to the Warden MCP server, with an OAuth sign-in or an agent key.
   ```
