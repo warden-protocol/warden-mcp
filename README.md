@@ -7,6 +7,8 @@
 
 **Your AI agent finds tokens, prices swaps and trades onchain.** Warden MCP connects your AI app to Warden Token Terminal on Base, BNB Chain, Robinhood Chain, Arc and Solana.
 
+Warden MCP is for people who use an AI app such as Claude, ChatGPT or Grok and want it to look up tokens and price swaps, and for developers whose agents trade from a wallet. Market tools need no account. Wallet and trading tools need a free Warden account. Warden Token Terminal charges a 0.50% platform fee on each trade.
+
 - **Warden embedded wallet (recommended):** sign in with email, Google or X. Lets your agent trade hands-free during sessions you start in Agent access.
 - **Your own wallet:** connect an existing wallet and approve each trade yourself.
 
@@ -20,6 +22,7 @@ Sign each trade, let it run hands-free, or build your own strategy on top of the
 |---|---|
 | **Endpoint** | `https://tokens.wardenprotocol.org/mcp` (Streamable HTTP) |
 | **Auth** | Market tools: none. Wallet and trading: free Warden account, via OAuth or an agent key (`wk_...`). [Details](#auth-and-tools-reference) |
+| **Cost** | Market tools need no account. Wallet and trading tools need a free Warden account. Each trade has a 0.50% platform fee. |
 | **Docs** | [Server details and agent instructions](https://tokens.wardenprotocol.org/mcp?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=intro_docs) · [SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=skill_1) |
 
 ## Quick start
@@ -201,7 +204,7 @@ Install Warden from ClawHub. The Install in OpenClaw button needs the OpenClaw d
 
 ### Agent skill
 
-[`skills/warden/SKILL.md`](skills/warden/SKILL.md) is the Warden agent skill (the same file as [tokens.wardenprotocol.org/agents/SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md)). It adds Warden MCP in one command and explains every tool. Install it with:
+[`skills/warden/SKILL.md`](skills/warden/SKILL.md) is the Warden agent skill. The server keeps its own copy at [tokens.wardenprotocol.org/agents/SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md). The skill adds Warden MCP in one command and explains every tool. Install it with:
 
 ```sh
 hermes skills install warden-protocol/warden-mcp/skills/warden   # Hermes Agent
@@ -251,8 +254,8 @@ To trade, open Warden Token Terminal → Portfolio → Agent access to choose wh
 <img src="assets/agent-access-hands-free.png" alt="Hands-free trading: pick a session length and press Start hands-free trading" width="49%"> <img src="assets/agent-access-limits.png" alt="Spending limits: per-trade and per-day caps" width="49%">
 
 - **You sign:** with the **`Prepare swaps`** permission, the agent builds the trade and you sign it in Warden.
-- **Hands-free:** start a session in Agent access for 1 hour, 4 hours, 24 hours, 7 days or 30 days. The agent trades on its own until the session ends.
-- **Budget:** unattended trades have a daily budget and a per-trade cap. The server checks every trade against them. Default slippage is 1%.
+- **Hands-free:** start a session in Agent access, or approve your agent's request for one, for 1 hour, 4 hours, 24 hours, 7 days or 30 days. The agent trades on its own until the session ends.
+- **Budget:** unattended trades have a daily budget (up to $25,000) and a per-trade amount (up to $1,000): a trade above that amount comes back to you to sign. The server checks every trade against them. Default slippage is 1%.
 - **Stop anytime:** Stop hands-free trading ends a session at once. Revoke all keys disconnects the agent.
 - **Fees:** Warden Token Terminal charges a 0.50% platform fee per trade.
 
@@ -262,7 +265,7 @@ To trade, open Warden Token Terminal → Portfolio → Agent access to choose wh
 - **Chains:** Base, BNB Chain, Robinhood Chain, Arc and Solana
 - **Agent skill:** [SKILL.md](https://tokens.wardenprotocol.org/agents/SKILL.md?utm_source=github&utm_medium=readme&utm_campaign=warden_mcp&utm_content=skill_2)
 
-### What it can do
+### What it can do (12 tools)
 
 | Tool | Needs | What it does |
 |---|---|---|
@@ -270,11 +273,16 @@ To trade, open Warden Token Terminal → Portfolio → Agent access to choose wh
 | `search_tokens` | nothing | Find a token by name, ticker or address |
 | `list_chains` | nothing | Supported chains |
 | `quote_swap` | nothing | Price a swap without committing to it |
+| `price_history` | nothing | Price candles for a token in USD, with the change over the window. EVM chains only, not Solana |
 | `swap_status` | nothing | Track a gasless or cross-chain trade until it settles |
 | `get_wallet` | sign-in or key | Your wallet and every token it holds on every chain, in USD |
 | `agent_permissions` | sign-in or key | What the agent may do, whether a session is open, budget left |
 | `prepare_swap` | sign-in or key + **`Prepare swaps`** | Build a swap for you to sign in Warden. Never sends it. |
 | `execute_swap` | sign-in or key + open session | Sign and send a swap on its own, including cross-chain |
+| `request_session` | sign-in or key | Ask the wallet owner to turn on hands-free trading. Returns a link and a code the person approves in Warden |
+| `session_request_status` | sign-in or key | Whether that request is pending, approved, denied or expired |
+
+A read-only version with the six market tools and no sign-in is at `https://tokens.wardenprotocol.org/mcp/directory`.
 
 ## For agents
 

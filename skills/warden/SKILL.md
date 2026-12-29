@@ -23,7 +23,7 @@ Warden is a trading terminal. Its MCP server lives at
 returns the instruction sheet). It trades on Base, BNB Chain, Robinhood Chain, Arc and
 Solana. Market tools need no credential. Anything that touches a wallet needs the
 wallet's owner to connect: OAuth sign-in in clients that support it, or an agent key, which the
-owner mints in the Warden app under **Portfolio → Agent access → Connect your agent**
+owner mints in Warden Token Terminal under **Portfolio → Agent access → Connect your agent**
 and gives you as `WARDEN_TOKEN`. Keep the key in that environment variable (your shell
 profile or environment file), never written into a config file; when it expires, only
 `WARDEN_TOKEN` changes.
@@ -157,7 +157,7 @@ counted against the same daily budget; a trade the server cannot price is refuse
 - No tool takes raw calldata or a target address. You can only swap through Warden's
   router. This is checked on the server and again by
   Privy inside its enclave before signing.
-- Daily budgets, a per-trade cap and the session expiry all live server-side. The app
+- Daily budgets, a per-trade cap and the session expiry all live server-side. Warden Token Terminal
   holds the per-trade and per-day dollar caps; read `agent_permissions.limits` rather
   than assuming, and size trades to fit.
 - `execute_swap` is idempotent on `idempotencyKey`. Reuse the key on any retry;
@@ -173,7 +173,7 @@ counted against the same daily budget; a trade the server cannot price is refuse
 enough. Ask for it with `request_session` (`hours`, optional `limits`, your
 `agentName`): give the person its `approveUrl` and `code`, ask them to check the page
 shows the same code, then poll `session_request_status` every few seconds until it says
-`approved` or `denied` (a request lasts 10 minutes). They can also turn it on in the app
+`approved` or `denied` (a request lasts 10 minutes). They can also turn it on in Warden Token Terminal
 (Portfolio → Agent access). While it is on, use `execute_swap` for every trade that fits
 `agent_permissions.limits`; when it is off, ask once rather than preparing trade after trade.
 
